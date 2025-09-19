@@ -1,0 +1,208 @@
+/* Import Google Fonts (sudah ada) */
+/* Variabel CSS (sudah ada) */
+/* Base Styles (sudah ada) */
+/* Main Navigation Bar (sudah ada) */
+/* Secondary Navigation (sudah ada) */
+/* Hero Section (sudah ada) */
+/* PRICE PAGE SPECIFIC STYLES (sudah ada dari sebelumnya, tambahkan ini di bawahnya) */
+/* Main Content Wrapper (dari blog/artikel, tidak perlu diulang jika sudah ada) */
+/* .main-wrapper, .article-content, .sidebar */
+
+/* ===== LIST HARGA SPECIFIC STYLES ===== */
+
+.page-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8em;
+    font-weight: 700;
+    color: #222;
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.intro-text {
+    font-size: 1.1em;
+    color: var(--dark-gray);
+    margin-bottom: 40px;
+}
+
+.price-list-items {
+    display: flex;
+    flex-direction: column; /* Tumpuk kartu secara vertikal */
+    gap: 30px; /* Jarak antar kartu */
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    display: flex; /* Untuk layout horizontal di dalam kartu */
+    align-items: center;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.product-card.featured {
+    border-color: var(--primary-blue-hostinger);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    position: relative;
+    /* Tambahkan efek visual 'featured' jika diinginkan, misal badge atau border khusus */
+}
+
+.product-image {
+    width: 150px; /* Lebar gambar */
+    height: 100px; /* Tinggi gambar */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 25px;
+    flex-shrink: 0; /* Pastikan gambar tidak menyusut */
+}
+
+.product-details {
+    flex-grow: 1; /* Ambil sisa ruang */
+    margin-right: 20px;
+}
+
+.product-name {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-blue-hostinger);
+    margin: 0 0 8px 0;
+}
+
+.product-description {
+    font-size: 0.95em;
+    color: var(--dark-gray);
+    margin-bottom: 15px;
+}
+
+.product-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap; /* Fitur bisa ke baris baru jika banyak */
+    gap: 10px 20px; /* Jarak antar fitur */
+}
+
+.product-features li {
+    font-size: 0.9em;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+.product-features li i {
+    color: var(--success-green);
+    margin-right: 8px;
+}
+
+.product-price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Rata kanan */
+    flex-shrink: 0; /* Jangan menyusut */
+    gap: 10px;
+}
+
+.price-value {
+    font-size: 2.2em;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1;
+}
+
+.price-period {
+    font-size: 0.9em;
+    color: var(--dark-gray);
+}
+
+.btn-select-product {
+    background-color: var(--primary-blue-hostinger);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95em;
+    white-space: nowrap; /* Jangan pecah baris */
+}
+
+.btn-select-product:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+/* Sidebar Styles (sudah ada, bisa disesuaikan atau tambahkan item spesifik) */
+/* .sidebar, .sidebar-card, .promo-card, .btn-promo-action etc. */
+
+/* Responsive Design (Tambahan untuk halaman daftar harga) */
+@media (max-width: 992px) {
+    .product-card {
+        padding: 20px;
+    }
+    .product-image {
+        width: 120px;
+        height: 80px;
+        margin-right: 20px;
+    }
+    .product-name {
+        font-size: 1.6em;
+    }
+    .price-value {
+        font-size: 2em;
+    }
+    .btn-select-product {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Main wrapper sudah jadi 1 kolom dari CSS sebelumnya */
+    .product-card {
+        flex-direction: column; /* Tumpuk elemen dalam kartu */
+        align-items: center;
+        text-align: center;
+    }
+    .product-image {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    .product-details {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    .product-features {
+        justify-content: center; /* Fitur di tengah */
+    }
+    .product-price-section {
+        align-items: center; /* Harga dan tombol di tengah */
+    }
+    .btn-select-product {
+        width: 100%; /* Tombol penuh lebar */
+    }
+    .page-title {
+        font-size: 2.2em;
+    }
+    .intro-text {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.8em;
+    }
+    .product-name {
+        font-size: 1.4em;
+    }
+    .price-value {
+        font-size: 1.8em;
+    }
+}
